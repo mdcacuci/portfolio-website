@@ -1,0 +1,143 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REV 12 Brake System — Matthew Cacuci</title>
+  <meta name="description" content="Hydraulic brake system redesign for Penn Electric Racing's 4WD REV 12 FSAE Electric car.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316181d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%23e8582c' text-anchor='middle'%3EMC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">Matthew Cacuci<span>.</span></a>
+      <nav class="nav">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../assets/Matthew_Cacuci_Resume.pdf" target="_blank">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="case-hero">
+      <div class="crumbs mono"><a href="../index.html#work">Work</a> / <a href="index.html">Penn Electric Racing</a></div>
+      <p class="mono">Penn Electric Racing · REV 12 · Oct 2025 – Present</p>
+      <h1>REV 12 Brake System</h1>
+      <p class="lede">Hydraulic brakes redesigned for the team's first four-wheel-drive car.</p>
+    </div>
+
+    <div class="case-cover"><div class="placeholder"><span>Cover — brake assembly render or photo</span></div></div>
+
+    <dl class="spec-table">
+      <div><dt class="mono">Role</dt><dd>REV 12 Brake System Principal Designer</dd></div>
+      <div><dt class="mono">Team</dt><dd>Driver Interface</dd></div>
+      <div><dt class="mono">Tools</dt><dd>SolidWorks, ANSYS</dd></div>
+      <div><dt class="mono">Status</dt><dd>Competition 2027</dd></div>
+    </dl>
+
+    <section class="case-section">
+      <h2>Overview</h2>
+      <ul>
+        <li>New 4WD drivetrain changed what fits inside the wheels</li>
+        <li>Goals: four-wheel lockup, survive braking and thermal loads, analysis-driven rotor cutouts</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>My Role</h2>
+      <ul>
+        <li>Principal designer of the brake system</li>
+        <li>Owned lockup model, rotor design and hydraulic layout through PDR and CDR</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>Skills Developed</h2>
+      <ul class="tags">
+        <li>Brake system design</li><li>Thermal &amp; static FEA</li><li>SolidWorks</li><li>ANSYS</li><li>Design reviews</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>Challenge &amp; Solution</h2>
+      <div>
+        <span class="label mono">Challenge</span>
+        <ul>
+          <li>Rotors had to package around a new drivetrain and still pass rules-required lockup</li>
+          <li>First rotor design's scalloped edge removed thermal mass where it runs hottest</li>
+        </ul>
+        <span class="label mono">Solution</span>
+        <ul>
+          <li>Grew rotors to 3.725 in and verified lockup with a full load-path model</li>
+          <li>Dropped the scallops; placed cutouts using thermal sims</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Project Details</h2>
+      <ul>
+        <li>Lockup spreadsheet: pedal force &rarr; master cylinders &rarr; calipers &rarr; tire friction, checked by hand calcs</li>
+        <li>5/8 in front, 7/8 in rear Tilton 78-series master cylinders</li>
+        <li>Waterjet-cut 4130 steel rotors on 7075 aluminum bobbins</li>
+        <li>AN4 &rarr; AN3 lines for a stiffer pedal and easier bleeding</li>
+        <li>Carried over AP Racing CP4226 calipers and pads</li>
+        <li>Next: move rotor FEA to ANSYS and set a pad-temperature target</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>Results</h2>
+      <div class="results">
+        <div><strong>0.50–0.68</strong><span class="mono">Front bias range with 4-wheel lockup</span></div>
+        <div><strong>0.32 lb</strong><span class="mono">Mass removed by cutouts</span></div>
+        <div><strong>~4</strong><span class="mono">Rotor safety factor</span></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Images &amp; Media</h2>
+      <div class="gallery">
+        <figure>
+          <div class="frame"><div class="placeholder"><span>Lockup model / brake bias plot</span></div></div>
+          <figcaption class="mono">Brake lockup model</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="../assets/img/per/rotor-thermal.jpg" alt="Front and rear brake rotor thermal plots with drilled holes and curved slots"></div>
+          <figcaption class="mono">Rotor thermal FEA, front and rear</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="../assets/img/per/rotor-thermal-ansys.jpg" alt="ANSYS transient thermal plot of a brake rotor"></div>
+          <figcaption class="mono">Rotor thermal FEA in ANSYS</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="placeholder"><span>Rotor iterations</span></div></div>
+          <figcaption class="mono">Rotor iterations vs. REV 11</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="placeholder"><span>Brake line diagram</span></div></div>
+          <figcaption class="mono">AN3 brake line layout</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="next-project">
+      <a href="index.html" class="mono">&larr; Penn Electric Racing</a>
+      <a href="driver-interface.html" style="text-align:right">
+        <span class="mono">Next</span>
+        <h3>REV 12 Driver Interface &rarr;</h3>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="mono">&copy; <span data-year></span> Matthew Cacuci</span>
+      <span class="mono"><a href="mailto:matthew.cacuci@gmail.com">matthew.cacuci@gmail.com</a></span>
+    </div>
+  </footer>
+  <script src="../script.js"></script>
+</body>
+</html>

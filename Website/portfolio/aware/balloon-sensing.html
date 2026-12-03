@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tethered-Balloon Wind Sensor — Matthew Cacuci</title>
+  <meta name="description" content="A low-cost multi-tethered balloon that estimates wind from tether forces, developed in Penn's AWARE Lab.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316181d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%23e8582c' text-anchor='middle'%3EMC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">Matthew Cacuci<span>.</span></a>
+      <nav class="nav">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../assets/Matthew_Cacuci_Resume.pdf" target="_blank">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="case-hero">
+      <div class="crumbs mono"><a href="../index.html#work">Work</a> / <a href="index.html">AWARE Lab</a></div>
+      <p class="mono">AWARE Lab · Summer–Fall 2026</p>
+      <h1>Tethered-Balloon Wind Sensor</h1>
+      <p class="lede">Estimating wind from the forces on a balloon's four tethers.</p>
+    </div>
+
+    <div class="case-cover"><img src="../assets/img/aware/aware-balloon-windshape.jpg" alt="Red tethered balloon on its four-arm load-cell frame in front of the WindShape fan array" style="object-position:center 35%"></div>
+
+    <dl class="spec-table">
+      <div><dt class="mono">Role</dt><dd>Undergraduate Researcher</dd></div>
+      <div><dt class="mono">PI</dt><dd>Dr. Nathaniel Wei</dd></div>
+      <div><dt class="mono">Tools</dt><dd>SolidWorks, MATLAB, STM32</dd></div>
+      <div><dt class="mono">Funding</dt><dd>VIPER</dd></div>
+    </dl>
+
+    <section class="case-section">
+      <h2>Overview</h2>
+      <ul>
+        <li>Low-cost, deployable alternative to meteorological towers for measuring near-ground wind</li>
+        <li>Long-term goal: arrays of balloons at wind and solar farms to map turbulence and improve turbine placement</li>
+        <li>Wind is inferred from tether tension rather than onboard sensors</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>My Role</h2>
+      <ul>
+        <li>Mechanical design and aerodynamic/mathematical modeling, working with a lab partner</li>
+        <li>Advocated pivoting from a single-tether hanging sphere to a stationary four-tether balloon</li>
+        <li>Presented progress at weekly lab meetings with Dr. Wei</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>Skills Developed</h2>
+      <ul>
+        <li>SolidWorks and 3D-printed fixture design</li>
+        <li>Sphere aerodynamics: drag, flow separation, vortex shedding</li>
+        <li>Transfer functions, Laplace transforms and Bode plots in MATLAB</li>
+        <li>FFT signal analysis</li>
+        <li>LaTeX and research documentation</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>Challenge &amp; Solution</h2>
+      <div>
+        <span class="label mono">Challenge</span>
+        <ul>
+          <li>Earlier single-tether sphere spun and curved; spikes and fins amplified the Magnus effect</li>
+          <li>The 0.5–0.8 m prototype showed vortex-induced vibration and slack tethers, corrupting force readings</li>
+          <li>Surface roughness (garden netting) didn't stop the oscillation</li>
+        </ul>
+        <span class="label mono">Solution</span>
+        <ul>
+          <li>Four tethers hold the balloon stationary and let it sense vertical as well as lateral wind</li>
+          <li>FFT showed oscillation frequency didn't track wind speed, but higher buoyancy reduced it</li>
+          <li>Buoyancy grows with diameter cubed and drag with diameter squared, so we're scaling to a ~1.5 m balloon</li>
+          <li>Switched to in-line S-type load cells</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Project Details</h2>
+      <ul>
+        <li>Model includes drag, buoyancy, weight, pressure-gradient and added-mass forces</li>
+        <li>Linearized, Laplace-transformed and low-pass filtered into one transfer function from tether force to wind speed</li>
+        <li>Adjustable 3D-printed mounts to test tether angles and lengths</li>
+        <li>Calibration with hanging weights reached R² = 0.999</li>
+        <li>STM32-based multi-channel data acquisition reads a load cell on each tether</li>
+        <li>Wind tests in front of the lab's WindShape fan array, with OptiTrack motion capture</li>
+        <li>Next: outdoor tests at the Pennovation drone cage and validation against independent wind measurements</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>Results</h2>
+      <div class="results">
+        <div><strong>R² 0.999</strong><span class="mono">Load cell calibration</span></div>
+        <div><strong>4</strong><span class="mono">Tethers, each with a load cell</span></div>
+        <div><strong>~1.5 m</strong><span class="mono">Scaled-up balloon in progress</span></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Images &amp; Media</h2>
+      <div class="gallery">
+        <figure>
+          <div class="frame"><img src="../assets/img/aware/aware-balloon-top-view.jpg" alt="Top-down view of the balloon centered over the four-arm tether frame"></div>
+          <figcaption class="mono">Top view of the four-tether layout</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="../assets/img/aware/aware-balloon-tether-frame.jpg" alt="Netted balloon tethered to the aluminum frame weighted with sandbags"></div>
+          <figcaption class="mono">Tether frame and ballast</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="../assets/img/aware/tether-mount-cad.jpg" alt="CAD of the adjustable tether angle mount"></div>
+          <figcaption class="mono">Adjustable tether-angle mount (CAD)</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="../assets/img/aware/load-cell-mount.jpg" alt="Load cell on aluminum extrusion with a tether attached"></div>
+          <figcaption class="mono">Load cell and tether</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="../assets/img/aware/balloon.jpg" alt="Inflated orange test balloon in the lab"></div>
+          <figcaption class="mono">Test balloon</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="../assets/img/aware/force-math.jpg" alt="Working out tether force math on a tablet"></div>
+          <figcaption class="mono">Working out the force model</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="next-project">
+      <a href="index.html" class="mono">&larr; AWARE Lab</a>
+      <a href="sensor-network.html" style="text-align:right">
+        <span class="mono">Next</span>
+        <h3>Campus Sensor Network Map &rarr;</h3>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="mono">&copy; <span data-year></span> Matthew Cacuci</span>
+      <span class="mono"><a href="mailto:matthew.cacuci@gmail.com">matthew.cacuci@gmail.com</a></span>
+    </div>
+  </footer>
+  <script src="../script.js"></script>
+</body>
+</html>
