@@ -45,8 +45,12 @@
     <section class="case-section">
       <h2>Overview</h2>
       <ul>
+        <li>Brakes are among the most safety-critical systems on the car, and must work without fail every time</li>
         <li>REV 12 transitions the team from rear-wheel to four-wheel drive</li>
-        <li>More motor output means a faster car that brakes harder and more often: in lap sims, peak heat power per rotor rose 4% in endurance, and total braking heat per lap rose 31% (18% in autocross)</li>
+        <li>More motor output means a faster car that brakes harder and more often
+          <ul>
+            <li>Lap sims show peak heat power per rotor rose 4% in endurance, and total braking heat per lap rose 31% (compared to REV 11)</li></li>
+          </ul>
         <li>Hub motors now severely limit in-wheel packaging, so the rotor's interface with the uprights and hub is tight</li>
       </ul>
     </section>
@@ -56,19 +60,24 @@
       <ul>
         <li>Lock all four wheels (rules-required, FSAE T.3)</li>
         <li>Withstand braking and thermal loads</li>
-        <li>Rotor cutout geometry and placement decided by analysis, not by eye</li>
-        <li>Adapt to the new drivetrain and 4WD packaging</li>
+        <li>Rotor cutout geometry and placement decided through analysis
+          <ul>
+            <li>Previous year rotor cutouts were mostly arbitrary and overly conservative</li>
+          </ul>
+        </li>
+
+        <li>Adapt to new drivetrain and 4WD packaging</li>
       </ul>
     </section>
 
     <section class="case-section">
       <h2>My Role</h2>
       <ul>
-        <li>System designer for the REV 12 brakes, presented at PDR and CDR</li>
-        <li>Owned the lockup model and master cylinder sizing</li>
+        <li>System designer for the REV 12 brakes, working closely within DI and Drivetrain subsystems</li>
+        <li>Created a REV 12 rotor lockup model and caculated rotor sizing, master cylinder sizing, and pedal ratio</li>
         <li>Brake line development and routing, from master cylinders to all four calipers</li>
-        <li>Rotor design and the transient thermal sims that drive it</li>
-        <li>Sourced every part of the hydraulic system: lines, fittings, master cylinders and pressure transducers</li>
+        <li>Rotor design through thermo-structural simulation iteration using quasi-static lap simulation data</li>
+        <li>Sourced every component related to braking</li>
       </ul>
     </section>
 
@@ -85,18 +94,21 @@
       <h2>Lockup Model</h2>
       <div>
         <ul>
-          <li>Hand calcs work backward through the whole load path: tire friction &rarr; braking torque &rarr; caliper clamping force &rarr; line pressure &rarr; master cylinder &rarr; pedal force</li>
+          <li>Hand calcs work through the whole load path: 
+            <ul>
+              <li>Tire friction &rarr; braking torque &rarr; caliper clamping force &rarr; line pressure &rarr; master cylinder &rarr; pedal force</li>
+            </ul>
           <li>Inputs:
             <ul>
-              <li>Car mass with driver and weight distribution</li>
-              <li>Load transfer under braking</li>
+              <li>Car mass and weight distribution</li>
+              <li>Load transfer</li>
               <li>Aero load</li>
-              <li>Brake pad and tire friction coefficients</li>
+              <li>Brake calipers/pads and tire attributes</li>
+              <li>Master cylinder bore sizing</li>
               <li>Pedal ratio</li>
             </ul>
           </li>
-          <li>Solves for the line pressure each axle needs to lock, and the driver pedal force to lock all four wheels</li>
-          <li>Sized the Tilton 78-series master cylinders and set the bias bar range from the results</li>
+          <li>Solves for line pressure each axle needs to lock, pedal force required for lockup, and bias between front and rear braking</li>
         </ul>
       </div>
     </section>
