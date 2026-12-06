@@ -18,6 +18,7 @@
   --rule: #e3e3df;
   --grid: rgba(22, 24, 29, 0.05);
   --accent: #e8582c;
+  --brand: #1f3a7a;
 
   --font-display: "DIN", "Helvetica Neue", Arial, sans-serif;
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -38,6 +39,7 @@
     --rule: #262a31;
     --grid: rgba(236, 235, 231, 0.045);
     --accent: #ff6a3d;
+    --brand: #4a72c9; /* navy is invisible on the dark background, so lighten it */
   }
 }
 
@@ -244,6 +246,8 @@ a { color: inherit; text-decoration: none; }
 .folder:hover h3 { color: var(--accent); }
 .folder p { margin: 0; color: var(--ink-2); font-size: 15px; }
 .folder.is-empty .media { border-style: dashed; }
+/* Empty folders stay out of the homepage grid; remove "is-empty" from a card to show it again */
+.folder.is-empty { display: none; }
 
 /* ---------- Folder page ---------- */
 .crumbs { margin-bottom: 24px; }
@@ -309,6 +313,15 @@ a { color: inherit; text-decoration: none; }
   margin: 10px 0 16px;
 }
 .case-hero .lede { font-size: 18px; color: var(--ink-2); margin: 0; }
+/* Project title on a folder page that holds a single project (h2 under the folder's h1) */
+.case-hero .project-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: clamp(28px, 4.5vw, 44px);
+  line-height: 1.1;
+  margin: 10px 0 14px;
+}
 
 .case-cover, figure .frame {
   position: relative;
@@ -323,7 +336,7 @@ a { color: inherit; text-decoration: none; }
 /* Drawing title-block style specs */
 .spec-table {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--rule);
   margin: 24px 0 0;
@@ -429,7 +442,19 @@ figcaption { margin-top: 8px; }
 .section-label { border-top: 0; padding-top: 0; }
 .section-label h2 { font-size: 20px; font-weight: 600; color: var(--ink); }
 .intro h1, .folder-hero h1, .case-hero h1 { font-weight: 600; letter-spacing: -0.01em; }
-.intro h1 span, .logo span { color: inherit; }
+/* Brand mark: the period in "Matthew Cacuci." drawn as a navy square.
+   The "." stays in the HTML for screen readers and copy/paste, just hidden visually. */
+.intro h1 span, .logo span {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.06em;
+  background: var(--brand);
+  color: transparent;
+  overflow: hidden;
+  line-height: 0;
+  vertical-align: baseline;
+}
 .logo { font-weight: 600; }
 .card h3, .folder h3 { font-weight: 600; font-size: 18px; }
 .card:hover h3, .folder:hover h3, .folder:hover .folder-tab { color: inherit; }
@@ -449,10 +474,93 @@ figcaption { margin-top: 8px; }
 .placeholder { background-image: none; background: var(--rule); }
 .placeholder span { border: 0; background: transparent; }
 
-#gallery .gallery { grid-template-columns: repeat(3, 1fr); }
-#gallery figure .frame { aspect-ratio: 4 / 3; }
-#gallery figure .frame img { object-fit: cover; }
-@media (max-width: 640px) { #gallery .gallery { grid-template-columns: 1fr; } }
+
+/* ---------- Intro with portrait ---------- */
+.about-intro {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+.about-intro > img {
+  width: 200px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.about-intro .bio { margin-top: 18px; max-width: 62ch; font-size: 16px; }
+.about-intro .bio a { border-bottom: 1px solid currentColor; }
+@media (max-width: 640px) {
+  .about-intro { grid-template-columns: 1fr; }
+  .about-intro > img { width: 160px; }
+}
+
+/* ---------- Uncropped cover images ---------- */
+.case-cover { aspect-ratio: auto; }
+.case-cover img { height: auto; max-height: 80vh; object-fit: contain; display: block; margin: 0 auto; }
+
+/* ---------- Media rows between case-study sections ---------- */
+/* Full page width, images at their natural shape (no letterboxing or cropping) */
+.media-row { padding-block: 8px 28px; }
+.media-row .gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 24px; align-items: start; }
+.media-row figure .frame { aspect-ratio: auto; }
+.media-row figure .frame img { height: auto; display: block; }
+/* Portrait images (schematics, phone photos) shouldn't run a full screen tall */
+.media-row figure .frame img { max-height: 720px; width: auto; max-width: 100%; margin: 0 auto; }
+/* Placeholders have no natural size, so give them a shape */
+.media-row figure .frame .placeholder { aspect-ratio: 4 / 3; }
+
+/* Photo + text sections (FRC, PEER): bigger photo column, natural shape */
+.section > .gallery:has(> .case-section) { grid-template-columns: 3fr 2fr; align-items: start; }
+@media (max-width: 800px) { .section > .gallery:has(> .case-section) { grid-template-columns: 1fr; } }
+.section > .gallery > figure .frame { aspect-ratio: auto; }
+.section > .gallery > figure .frame img { height: auto; display: block; }
+/* Keep tall portrait photos from towering over the text beside them */
+.section > .gallery > figure .frame img { max-height: 600px; width: auto; max-width: 100%; margin: 0 auto; }
+/* Unfinished media: hide placeholder covers/figures on live pages until a real image replaces them.
+   The template opts out (data-template) so the slots stay visible while editing. */
+main:not([data-template]) .case-cover:has(.placeholder),
+main:not([data-template]) figure:has(.placeholder),
+main:not([data-template]) .media-row:not(:has(img)) { display: none; }
+
+/* Two portrait photos side by side in one gallery cell */
+.figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.figure-pair figure .frame { aspect-ratio: 3 / 4; }
+.figure-pair figure .frame img { object-fit: cover; }
+
+/* Status callout for work that isn't built/tested yet */
+.status-note {
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--brand);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 15px;
+  max-width: 72ch;
+}
+.status-note strong { color: var(--ink); }
+/* Visible placeholders for numbers still being finalized */
+.results strong.tbd { color: var(--ink-3); }
+.pending-note { margin: 0 0 14px; color: var(--ink-3); font-size: 14px; }
+
+/* Car-generation divider inside a case page (e.g. REV 12 / REV 11) */
+.rev-heading { margin-top: clamp(40px, 6vw, 64px); padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+
+.cover-figure { margin: 0; }
+.cover-figure figcaption { margin-top: 8px; }
+
+/* ---------- Embedded PDFs ---------- */
+.pdf-embed {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  display: block;
+}
+.pdf-embed.slides { aspect-ratio: 16 / 10; }
+.pdf-embed.poster { height: 85vh; }
+.pdf-link { margin-top: 10px; display: inline-block; }
+.pdf-link:hover { color: var(--accent); }
 
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }

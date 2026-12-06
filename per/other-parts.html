@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Other Parts — Matthew Cacuci</title>
-  <meta name="description" content="Chassis tabs, welding jigs, the jacking bar, torsion rig testing and vehicle renders for Penn Electric Racing's REV 11 and REV 12 cars.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316181d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%23e8582c' text-anchor='middle'%3EMC%3C/text%3E%3C/svg%3E">
+  <title>Other Components — Matthew Cacuci</title>
+  <meta name="description" content="Radiator mounting, the jacking bar and pedal box bend rail FEA for REV 12, plus welding tabs, welding jigs and 3D prints for REV 11, at Penn Electric Racing.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316181d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%234a72c9' text-anchor='middle'%3EMC%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -23,129 +23,34 @@
   <main class="container">
     <div class="case-hero">
       <div class="crumbs mono"><a href="../index.html#work">Work</a> / <a href="index.html">Penn Electric Racing</a></div>
-      <p class="mono">Penn Electric Racing · REV 11 &amp; REV 12</p>
-      <h1>Other Parts</h1>
-      <p class="lede">Chassis tabs, welding jigs, the jacking bar, torsion testing and renders.</p>
+      <p class="mono">Penn Electric Racing · REV 12 &amp; REV 11</p>
+      <h1>Other Components</h1>
+      <p class="lede">The smaller parts that hold the car together: mounts, structural members, jigs and prints.</p>
     </div>
 
     <div class="case-cover"><img src="../assets/img/per/parts/chassis-render.jpg" alt="Render of the steel spaceframe chassis with suspension and wheels"></div>
 
     <dl class="spec-table">
       <div><dt class="mono">Role</dt><dd>Mechanical Engineer</dd></div>
-      <div><dt class="mono">Cars</dt><dd>REV 11, REV 12</dd></div>
-      <div><dt class="mono">Tools</dt><dd>SolidWorks, ANSYS, GD&amp;T</dd></div>
+      <div><dt class="mono">Cars</dt><dd>REV 12, REV 11</dd></div>
+      <div><dt class="mono">Tools</dt><dd>SolidWorks, ANSYS</dd></div>
       <div><dt class="mono">Tolerance</dt><dd>&plusmn;0.02 in jigs</dd></div>
     </dl>
 
+    <!-- ================= REV 12 ================= -->
+    <div class="section-label rev-heading"><h2>REV 12</h2><span class="mono">2026–27 · In manufacturing</span></div>
+
     <section class="case-section">
-      <h2>Overview</h2>
+      <h2>Radiator Mounting</h2>
       <ul>
-        <li>Smaller parts that hold the car together: chassis tabs, the jigs that locate them for welding, and the jacking bar</li>
-        <li>Plus chassis torsion testing and renders for the design brief</li>
+        <li>Steel tabs that hang the radiator off the rear box</li>
+        <li>Static FEA in SolidWorks to size the tabs against yield</li>
+        <li>Bolt-on jig that holds each tab at its CAD position during welding</li>
       </ul>
     </section>
 
-    <section class="case-section">
-      <h2>My Role</h2>
-      <ul>
-        <li>Designed tabs and their welding jigs for REV 11 and REV 12</li>
-        <li>Designed the REV 12 jacking bar and its mounting</li>
-        <li>Helped run torsional stiffness testing on the chassis</li>
-        <li>Produced vehicle renders for the REV 12 design brief</li>
-        <li>I did not weld the chassis; the team's fabricator did</li>
-      </ul>
-    </section>
-
-    <section class="case-section">
-      <h2>Skills Developed</h2>
-      <ul>
-        <li>Fixture and tab design for welded steel frames</li>
-        <li>Laser-cut MDF jigging and engineering drawings</li>
-        <li>SolidWorks and ANSYS FEA</li>
-        <li>Torsion rig testing with dial indicators</li>
-        <li>Rendering</li>
-      </ul>
-    </section>
-
-    <section class="case-section">
-      <h2>Jigs &amp; Tabs</h2>
-      <div>
-        <span class="label mono">REV 11 · Rear ARB tabs &amp; jig</span>
-        <ul>
-          <li>Tabs that mount the rear anti-roll bar to the chassis</li>
-          <li>Slotted, laser-cut MDF jig that locates the ARB mounts against the frame tubes</li>
-          <li>Jigs and foam inserts fabricated to &plusmn;0.02 in</li>
-        </ul>
-        <span class="label mono">REV 12 · Radiator mounting tabs &amp; jigs</span>
-        <ul>
-          <li>Steel tabs that hang the radiator off the rear box</li>
-          <li>Static FEA in SolidWorks to size the tabs against yield</li>
-          <li>Bolt-on jig that holds each tab at its CAD position during welding</li>
-        </ul>
-        <span class="label mono">REV 12 · Jacking bar</span>
-        <ul>
-          <li>Designed the rear jacking bar and the plates that mount it to the chassis</li>
-          <li>ANSYS FEA of the bar; hand calcs for a fixed-fixed tube gave a safety factor of 2.06</li>
-          <li>Separate jigs for the jacking bar and its mounting plates</li>
-        </ul>
-        <span class="label mono">Lessons from the REV 11 jig post-mortem</span>
-        <ul>
-          <li>Constrain the main hoop vertically and jig on a level surface</li>
-          <li>Use bolts larger than 6-32 with at least three per joint</li>
-          <li>Get every jig into CAD early, then review with all intersection cuts</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <h2>Torsion Rig Testing</h2>
-      <ul>
-        <li>Front uprights fixed to an I-beam pivoting over a steel cylinder; rear uprights held to the ground</li>
-        <li>Springs swapped for rigid links so only the chassis twists</li>
-        <li>Weights hung on a 55 in lever arm, up to ~50 kg</li>
-        <li>Dial indicators on both sides plus a new horizontal indicator to track lateral shift</li>
-        <li>Simulated REV 11 stiffness: 1739 Nm/deg baseline; design brief figure: 1570 Nm/deg at 29.4 kg</li>
-      </ul>
-    </section>
-
-    <section class="case-section">
-      <h2>Renders &amp; Drawings</h2>
-      <ul>
-        <li>Rendered REV 12 vehicle views for the FSAE design brief</li>
-        <li>Prepared the REV 11 (Car 70) 3-view drawing for FSAE submission, May 2026</li>
-        <li>60.25 in wheelbase, 111.65 in overall length, 46.60 / 46.00 in front / rear track</li>
-        <li><a href="../assets/docs/rev11-3-view-drawing.pdf" target="_blank" style="text-decoration:underline">Download the 3-view drawing (PDF)</a></li>
-      </ul>
-    </section>
-
-    <section class="case-section">
-      <h2>Results</h2>
-      <div class="results">
-        <div><strong>1570</strong><span class="mono">Nm/deg chassis stiffness</span></div>
-        <div><strong>29.4 kg</strong><span class="mono">Steel frame mass</span></div>
-        <div><strong>&plusmn;0.02 in</strong><span class="mono">Jig tolerance</span></div>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <h2>Images &amp; Media</h2>
+    <div class="media-row reveal">
       <div class="gallery">
-        <figure class="wide">
-          <div class="frame"><img src="../assets/img/per/parts/rev12-vehicle-views.jpg" alt="REV 12 design brief slide with top, side and rear renders of the car and callouts"></div>
-          <figcaption class="mono">REV 12 vehicle views for the design brief</figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img src="../assets/img/per/parts/3view-p1.jpg" alt="3-view drawing, top view of Car 70 with wheelbase, track widths and overall length"></div>
-          <figcaption class="mono">3-view drawing: top view</figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img src="../assets/img/per/parts/3view-p2.jpg" alt="3-view drawing, second sheet of Car 70"></div>
-          <figcaption class="mono">3-view drawing: sheet 2</figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img src="../assets/img/per/parts/3view-p3.jpg" alt="3-view drawing, third sheet of Car 70"></div>
-          <figcaption class="mono">3-view drawing: sheet 3</figcaption>
-        </figure>
         <figure>
           <div class="frame"><img src="../assets/img/per/parts/radiator-jigs.jpg" alt="CAD of the radiator mounting tab and the jig that locates it on the chassis"></div>
           <figcaption class="mono">Radiator tab and jig (CAD)</figcaption>
@@ -158,6 +63,21 @@
           <div class="frame"><img src="../assets/img/per/parts/radiator-assembly.jpg" alt="Radiator and fan assembly mounted on the chassis tabs"></div>
           <figcaption class="mono">Radiator mounted on the chassis</figcaption>
         </figure>
+      </div>
+    </div>
+
+    <section class="case-section">
+      <h2>Jacking Bar</h2>
+      <ul>
+        <li>Rear jacking bar: a 4130 steel tube on two waterjet-cut 0.25 in 4130 plates, which also improve radiator mounting</li>
+        <li>FEA in ANSYS under the car's full weight applied vertically plus a longitudinal push load</li>
+        <li>Hand calcs for a fixed-fixed tube gave a safety factor of 2.06</li>
+        <li>Separate welding jigs for the bar and its mounting plates</li>
+      </ul>
+    </section>
+
+    <div class="media-row reveal">
+      <div class="gallery">
         <figure>
           <div class="frame"><img src="../assets/img/per/parts/jacking-bar-mount.jpg" alt="Jacking bar mounted under the rear box on two gusseted plates"></div>
           <figcaption class="mono">Jacking bar and mounting plates</figcaption>
@@ -174,26 +94,96 @@
           <div class="frame"><img src="../assets/img/per/parts/jacking-plate-jig.jpg" alt="CAD views of the MDF jig for the jacking bar mounting plates"></div>
           <figcaption class="mono">Jacking bar plate jig</figcaption>
         </figure>
+      </div>
+    </div>
+
+    <section class="case-section">
+      <h2>Pedal Box Bend Rails</h2>
+      <ul>
+        <li>FEA on the proposed adjustable pedal box bend rails</li>
+        <li>The design failed, so the team went back to the proven REV X bend rails</li>
+      </ul>
+    </section>
+
+    <!-- Slot for the bend rail FEA image; hidden until an image is added -->
+    <div class="media-row reveal">
+      <div class="gallery">
+        <figure>
+          <div class="frame"><div class="placeholder"><span>Bend rail FEA</span></div></div>
+          <figcaption class="mono">Pedal box bend rail FEA</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ================= REV 11 ================= -->
+    <div class="section-label rev-heading"><h2>REV 11</h2><span class="mono">2025–26</span></div>
+
+    <section class="case-section">
+      <h2>Welding Tabs</h2>
+      <div>
+        <p class="pending-note">More details coming soon.</p>
+        <ul>
+          <li>Tabs that mount the rear anti-roll bar to the chassis</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Welding Jigs</h2>
+      <div>
+        <p class="pending-note">More details coming soon.</p>
+        <ul>
+          <li>Slotted, laser-cut MDF jig that locates the ARB mounts against the frame tubes</li>
+          <li>Jigs and foam inserts fabricated to &plusmn;0.02 in</li>
+        </ul>
+        <span class="label mono">Lessons from the jig post-mortem</span>
+        <ul>
+          <li>Constrain the main hoop vertically and jig on a level surface</li>
+          <li>Use bolts larger than 6-32 with at least three per joint</li>
+          <li>Get every jig into CAD early, then review with all intersection cuts</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="media-row reveal">
+      <div class="gallery">
         <figure>
           <div class="frame"><img src="../assets/img/per/per-welding-jig-arb-interface.jpg" alt="MDF jig locating the anti-roll bar mount tubes on the chassis"></div>
-          <figcaption class="mono">REV 11 ARB mount jig</figcaption>
+          <figcaption class="mono">ARB mount jig</figcaption>
         </figure>
         <figure>
           <div class="frame"><img src="../assets/img/per/per-welding-jig-chassis-top.jpg" alt="Top view of laser-cut MDF welding jigs holding steel chassis tubes"></div>
-          <figcaption class="mono">REV 11 chassis jigs</figcaption>
+          <figcaption class="mono">Chassis jigs</figcaption>
         </figure>
         <figure>
           <div class="frame"><img src="../assets/img/per/per-welding-jig-parts.jpg" alt="Laser-cut MDF jig pieces laid out on a workbench"></div>
           <figcaption class="mono">Laser-cut jig parts</figcaption>
         </figure>
+      </div>
+    </div>
+
+    <section class="case-section">
+      <h2>3D Prints</h2>
+      <div>
+        <p class="pending-note">Coming soon.</p>
+      </div>
+    </section>
+
+    <!-- Slot for 3D print photos; hidden until images are added -->
+    <div class="media-row reveal">
+      <div class="gallery">
         <figure>
-          <div class="frame"><img src="../assets/img/per/parts/honeycomb-tray.jpg" alt="CAD of a tray with a hexagonal lightening pattern and slotted side walls"></div>
-          <figcaption class="mono">Honeycomb-lightened tray (CAD)</figcaption>
+          <div class="frame"><div class="placeholder"><span>3D printed part</span></div></div>
+          <figcaption class="mono">3D printed part</figcaption>
         </figure>
-        <figure>
-          <div class="frame"><img src="../assets/img/per/parts/accumulator-render.jpg" alt="Render of the accumulator with stacked battery modules"></div>
-          <figcaption class="mono">Accumulator render</figcaption>
-        </figure>
+      </div>
+    </div>
+
+    <section class="case-section">
+      <h2>Results</h2>
+      <div class="results">
+        <div><strong>2.06</strong><span class="mono">Jacking bar safety factor (hand calcs)</span></div>
+        <div><strong>&plusmn;0.02 in</strong><span class="mono">Jig tolerance</span></div>
       </div>
     </section>
 

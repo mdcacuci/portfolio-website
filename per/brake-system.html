@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>REV 12 Brake System — Matthew Cacuci</title>
-  <meta name="description" content="Hydraulic brake system redesign for Penn Electric Racing's 4WD REV 12 FSAE Electric car.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316181d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%23e8582c' text-anchor='middle'%3EMC%3C/text%3E%3C/svg%3E">
+  <title>REV 12 Brakes System — Matthew Cacuci</title>
+  <meta name="description" content="Brake system design for Penn Electric Racing's transition to a four-wheel-drive EV Formula racecar">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316181d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%234a72c9' text-anchor='middle'%3EMC%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -24,110 +24,172 @@
     <div class="case-hero">
       <div class="crumbs mono"><a href="../index.html#work">Work</a> / <a href="index.html">Penn Electric Racing</a></div>
       <p class="mono">Penn Electric Racing · REV 12 · Oct 2025 – Present</p>
-      <h1>REV 12 Brake System</h1>
-      <p class="lede">Hydraulic brakes redesigned for the team's first four-wheel-drive car.</p>
+      <h1>REV 12 Brakes System</h1>
+      <p class="lede">Brakes for the team's first four-wheel-drive car: more motor output means more braking, and more heat.</p>
     </div>
 
-    <div class="case-cover"><div class="placeholder"><span>Cover — brake assembly render or photo</span></div></div>
+    <p class="status-note">While PER is well underway into manufacturing REV 12, the car is still currently being constructed. Everything on this page is design, calculation, and simulation.</p>
+
+    <figure class="cover-figure">
+      <div class="case-cover"><img src="../assets/img/per/brakes/rotor-caliper-assembly.png" alt="CAD of the REV 12 brake corner: blue drilled and slotted rotor on the hub, with the caliper and braided brake line mounted to the upright"></div>
+      <figcaption class="mono">REV 12 rotor, caliper and hub assembly (CAD)</figcaption>
+    </figure>
 
     <dl class="spec-table">
-      <div><dt class="mono">Role</dt><dd>REV 12 Brake System Principal Designer</dd></div>
+      <div><dt class="mono">Role</dt><dd>Brake System Designer</dd></div>
       <div><dt class="mono">Team</dt><dd>Driver Interface</dd></div>
-      <div><dt class="mono">Tools</dt><dd>SolidWorks, ANSYS</dd></div>
-      <div><dt class="mono">Status</dt><dd>Competition 2027</dd></div>
+      <div><dt class="mono">Tools</dt><dd>SolidWorks, ANSYS, Sheets</dd></div>
+      <div><dt class="mono">Status</dt><dd>In manufacturing</dd></div>
     </dl>
 
     <section class="case-section">
       <h2>Overview</h2>
       <ul>
-        <li>New 4WD drivetrain changed what fits inside the wheels</li>
-        <li>Goals: four-wheel lockup, survive braking and thermal loads, analysis-driven rotor cutouts</li>
+        <li>REV 12 transitions the team from rear-wheel to four-wheel drive</li>
+        <li>More motor output means a faster car that brakes harder and more often: in lap sims, peak heat power per rotor rose 4% in endurance, and total braking heat per lap rose 31% (18% in autocross)</li>
+        <li>Hub motors now severely limit in-wheel packaging, so the rotor's interface with the uprights and hub is tight</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>Design Criteria</h2>
+      <ul>
+        <li>Lock all four wheels (rules-required, FSAE T.3)</li>
+        <li>Withstand braking and thermal loads</li>
+        <li>Rotor cutout geometry and placement decided by analysis, not by eye</li>
+        <li>Adapt to the new drivetrain and 4WD packaging</li>
       </ul>
     </section>
 
     <section class="case-section">
       <h2>My Role</h2>
       <ul>
-        <li>Principal designer of the brake system</li>
-        <li>Owned lockup model, rotor design and hydraulic layout through PDR and CDR</li>
+        <li>System designer for the REV 12 brakes, presented at PDR and CDR</li>
+        <li>Owned the lockup model and master cylinder sizing</li>
+        <li>Brake line development and routing, from master cylinders to all four calipers</li>
+        <li>Rotor design and the transient thermal sims that drive it</li>
+        <li>Sourced every part of the hydraulic system: lines, fittings, master cylinders and pressure transducers</li>
       </ul>
     </section>
 
-    <section class="case-section">
-      <h2>Skills Developed</h2>
-      <ul class="tags">
-        <li>Brake system design</li><li>Thermal &amp; static FEA</li><li>SolidWorks</li><li>ANSYS</li><li>Design reviews</li>
-      </ul>
-    </section>
+    <div class="media-row reveal">
+      <div class="gallery">
+        <figure class="wide">
+          <div class="frame"><img src="../assets/img/per/brakes/lockup-calc.png" alt="REV 12 brake lockup spreadsheet: car mass and weight distribution, aero load, front and rear braking torque, clamping force, line pressure and pedal input force, and the bias calculation"></div>
+          <figcaption class="mono">Brake lockup hand calcs</figcaption>
+        </figure>
+      </div>
+    </div>
 
     <section class="case-section">
-      <h2>Challenge &amp; Solution</h2>
+      <h2>Lockup Model</h2>
       <div>
-        <span class="label mono">Challenge</span>
         <ul>
-          <li>Rotors had to package around a new drivetrain and still pass rules-required lockup</li>
-          <li>First rotor design's scalloped edge removed thermal mass where it runs hottest</li>
-        </ul>
-        <span class="label mono">Solution</span>
-        <ul>
-          <li>Grew rotors to 3.725 in and verified lockup with a full load-path model</li>
-          <li>Dropped the scallops; placed cutouts using thermal sims</li>
+          <li>Hand calcs work backward through the whole load path: tire friction &rarr; braking torque &rarr; caliper clamping force &rarr; line pressure &rarr; master cylinder &rarr; pedal force</li>
+          <li>Inputs:
+            <ul>
+              <li>Car mass with driver and weight distribution</li>
+              <li>Load transfer under braking</li>
+              <li>Aero load</li>
+              <li>Brake pad and tire friction coefficients</li>
+              <li>Pedal ratio</li>
+            </ul>
+          </li>
+          <li>Solves for the line pressure each axle needs to lock, and the driver pedal force to lock all four wheels</li>
+          <li>Sized the Tilton 78-series master cylinders and set the bias bar range from the results</li>
         </ul>
       </div>
     </section>
 
     <section class="case-section">
-      <h2>Project Details</h2>
-      <ul>
-        <li>Lockup spreadsheet: pedal force &rarr; master cylinders &rarr; calipers &rarr; tire friction, checked by hand calcs</li>
-        <li>5/8 in front, 7/8 in rear Tilton 78-series master cylinders</li>
-        <li>Waterjet-cut 4130 steel rotors on 7075 aluminum bobbins</li>
-        <li>AN4 &rarr; AN3 lines for a stiffer pedal and easier bleeding</li>
-        <li>Carried over AP Racing CP4226 calipers and pads</li>
-        <li>Next: move rotor FEA to ANSYS and set a pad-temperature target</li>
-      </ul>
+      <h2>Brake Lines &amp; Routing</h2>
+      <div>
+        <ul>
+           <li>Comprised of copper-nickel hardline and stainless-braided AN3 flexlines
+            <ul>
+              <li>Moved from AN4 to AN3 sized lines: less bleeding, less connectors, and a small mass saving</li>
+            </ul>
+          </li>
+          <li>Fitting stack-up specified: crush washers and adapters at the master cylinders, AN3 tees, inverted-flare transitions</li>
+          <li>2 pressure transducers rated for 2000 psi for each circuit</li>
+          <li>Routed in CAD from the pedal box through the chassis and along the wishbones to each caliper</li>
+          <li>AP Racing CP4226 two-piston calipers (1 in. bore) and CP4226D27: RX3 pads</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="media-row reveal">
+      <div class="gallery">
+        <figure class="wide">
+          <div class="frame"><img src="../assets/img/per/brakes/brake-line-routing.png" alt="CAD of the REV 12 front chassis showing the brake line routed from the pedal-box master cylinders along the tie rod to the front caliper"></div>
+          <figcaption class="mono">Front brake line routed from the master cylinders along the tierod to the caliper (CAD)</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="../assets/img/per/brakes/hydraulic-schematic.png" alt="Hydraulic schematic: front and rear master cylinders with reservoirs, AN3 tee connectors with pressure transducers, and lines to all four calipers, with every fitting labeled"></div>
+          <figcaption class="mono">Hydraulic schematic</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section class="case-section">
+      <h2>Rotors &amp; Thermal Design</h2>
+      <div>
+        <ul>
+          <li>Past rotor cutouts were largely arbitrary and conservative; for REV 12 I took a more aggressive, methodical approach, removing as much material as the thermal limit allows</li>
+          <li>Waterjet-cut 4130 steel on 7075 aluminum bobbins, grown to a 3.76 in radius to package around the hub motors</li>
+          <li>QSS braking power generated by simulating autocross and endurance laps, using vehicle inputs and physics from suspension and the other subsystems</li>
+          <li>ANSYS transient thermal iterations on cutout size, count and placement, benchmarked against REV 11's simulated peak temperature</li>
+          <li>Fronts are thermally limited; rears run cooler, so more material comes out of the rears</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="media-row reveal">
+      <div class="gallery">
+        <figure>
+          <div class="frame"><img src="../assets/img/per/brakes/front-rotor-autox-thermal.png" alt="ANSYS transient thermal result for the REV 12 front rotor over an autocross lap, with the temperature-over-time graph"></div>
+          <figcaption class="mono">REV 12 front rotor, autocross lap (ANSYS transient thermal)</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="../assets/img/per/brakes/rear-rotor-six-slots-thermal.png" alt="ANSYS transient thermal result for a rear rotor iteration with six curved slots, with the temperature-over-time graph"></div>
+          <figcaption class="mono">Rear rotor iteration: six slots</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section class="case-section">
+      <h2>Rotor Efficiency</h2>
+      <div>
+        <p class="pending-note">Final numbers pending: cutouts are still being iterated before the rotor order.</p>
+        <div class="results">
+          <div><strong class="tbd">TBD</strong><span class="mono">Front rotor mass vs. solid</span></div>
+          <div><strong class="tbd">TBD</strong><span class="mono">Rear rotor mass vs. solid</span></div>
+          <div><strong class="tbd">TBD</strong><span class="mono">Peak autocross temp vs. 480 &deg;C limit</span></div>
+        </div>
+      </div>
     </section>
 
     <section class="case-section">
       <h2>Results</h2>
       <div class="results">
-        <div><strong>0.50–0.68</strong><span class="mono">Front bias range with 4-wheel lockup</span></div>
-        <div><strong>0.32 lb</strong><span class="mono">Mass removed by cutouts</span></div>
-        <div><strong>~4</strong><span class="mono">Rotor safety factor</span></div>
+        <div><strong>76 lbf</strong><span class="mono">Pedal input to lock all four wheels</span></div>
+        <div><strong>0.50–0.68</strong><span class="mono">Bias bar adjustment range</span></div>
+        <div><strong>AN4 &rarr; AN3</strong><span class="mono">Stiffer pedal, less bleeding</span></div>
       </div>
     </section>
 
     <section class="case-section">
-      <h2>Images &amp; Media</h2>
-      <div class="gallery">
-        <figure>
-          <div class="frame"><div class="placeholder"><span>Lockup model / brake bias plot</span></div></div>
-          <figcaption class="mono">Brake lockup model</figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img src="../assets/img/per/rotor-thermal.jpg" alt="Front and rear brake rotor thermal plots with drilled holes and curved slots"></div>
-          <figcaption class="mono">Rotor thermal FEA, front and rear</figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img src="../assets/img/per/rotor-thermal-ansys.jpg" alt="ANSYS transient thermal plot of a brake rotor"></div>
-          <figcaption class="mono">Rotor thermal FEA in ANSYS</figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><div class="placeholder"><span>Rotor iterations</span></div></div>
-          <figcaption class="mono">Rotor iterations vs. REV 11</figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><div class="placeholder"><span>Brake line diagram</span></div></div>
-          <figcaption class="mono">AN3 brake line layout</figcaption>
-        </figure>
-      </div>
+      <h2>Skills Developed</h2>
+      <ul class="tags">
+        <li>Vehicle braking system architecture and load-path analysis</li><li>Hydraulic circuit design and system integration</li><li>Transient thermal FEA with lap-derived boundary conditions (ANSYS)</li><li>Packaging-constrained parametric CAD (SolidWorks)</li><li>Component specification and supplier sourcing</li><li>Formal design reviews (PDR/CDR)</li>
+      </ul>
     </section>
 
     <div class="next-project">
       <a href="index.html" class="mono">&larr; Penn Electric Racing</a>
-      <a href="driver-interface.html" style="text-align:right">
+      <a href="cockpit-simulator.html" style="text-align:right">
         <span class="mono">Next</span>
-        <h3>REV 12 Driver Interface &rarr;</h3>
+        <h3>Mockpit &rarr;</h3>
       </a>
     </div>
   </main>

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>James Lab, UNLV — Matthew Cacuci</title>
-  <meta name="description" content="Matthew Cacuci's research in the James Lab, UNLV Department of Civil and Environmental Engineering.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316181d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%23e8582c' text-anchor='middle'%3EMC%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Matthew Cacuci's research in the James Lab, UNLV Department of Civil and Environmental Engineering: wind data analysis at Lake Arrowhead, CA, revealing day/night and seasonal wind patterns near a drinking-water intake.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316181d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%234a72c9' text-anchor='middle'%3EMC%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -24,11 +24,14 @@
     <div class="folder-hero">
       <div class="crumbs mono"><a href="../index.html#work">Work</a> / James Lab, UNLV</div>
       <h1>James Lab, UNLV</h1>
-      <p>Research in UNLV's Department of Civil and Environmental Engineering on how weather drives water movement near the Lake Arrowhead, CA drinking-water intake.</p>
+      <p>Research in UNLV's Department of Civil and Environmental Engineering on how weather drives lake hydrology at Lake Arrowhead, CA, impacting Southwest-US water resources.</p>
       <dl class="spec-table">
         <div><dt class="mono">Role</dt><dd>Research Lab Assistant</dd></div>
+        <div><dt class="mono">PI</dt><dd>Dr. Dave James</dd></div>
         <div><dt class="mono">Dept.</dt><dd>Civil &amp; Environmental Eng.</dd></div>
         <div><dt class="mono">Years</dt><dd>2024 — 2025</dd></div>
+        <div><dt class="mono">Site</dt><dd>Lake Arrowhead, CA</dd></div>
+        <div><dt class="mono">Tools</dt><dd>Python, Excel</dd></div>
         <div><dt class="mono">Output</dt><dd>Co-authored paper</dd></div>
       </dl>
       <div class="links">
@@ -36,17 +39,122 @@
       </div>
     </div>
 
-    <section class="section">
-      <div class="section-label"><h2>Projects</h2><span class="mono">01</span></div>
-      <div class="project-grid">
-        <a href="lake-arrowhead.html" class="card reveal">
-          <div class="media"><img src="../assets/img/james-lab/day-aug2022.jpg" alt="Wind roses over Lake Arrowhead"></div>
-          <div class="meta mono">Data analysis · Publication</div>
-          <h3>Lake Arrowhead Wind Analysis</h3>
-          <p>Hundreds of wind roses revealing day/night and seasonal wind patterns near a drinking-water intake, for research on water reuse in a drought-stricken region.</p>
-        </a>
+    <div class="case-hero">
+      <p class="mono">Data analysis · Publication</p>
+      <h2 class="project-title">Lake Arrowhead Wind Analysis</h2>
+      <p class="lede">How wind over an alpine reservoir moves water near its drinking-water intake.</p>
+    </div>
+
+    <div class="case-cover"><img src="../assets/img/james-lab/wind-field.jpg" alt="Contour map of modeled average wind speed over Lake Arrowhead and the surrounding terrain"></div>
+
+    <section class="case-section">
+      <h2>Overview</h2>
+      <ul>
+        <li>Southwest drought is pushing reservoirs toward water reuse</li>
+        <li>Wind drives surface currents that can carry recycled water toward the drinking-water intake</li>
+        <li>Lakeside weather stations measured wind to model those currents</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>My Role</h2>
+      <ul>
+        <li>High school research assistant</li>
+        <li>Processed sensor data and built the lab's wind rose visualizations</li>
+        <li>Trained lab members, including the PI, on Excel pivot tables</li>
+      </ul>
+    </section>
+
+    <div class="media-row reveal">
+      <div class="gallery">
+        <figure>
+          <div class="frame"><img src="../assets/img/james-lab/station-map.jpg" alt="Elevation map of Lake Arrowhead with sensor stations BR01 to BR10"></div>
+          <figcaption class="mono">Sensor stations</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="../assets/img/james-lab/sensor-tower.jpg" alt="Researcher installing a weather station on the Lake Arrowhead shoreline"></div>
+          <figcaption class="mono">Lakeside weather station</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section class="case-section">
+      <h2>Skills Developed</h2>
+      <ul class="tags">
+        <li>Python</li><li>Excel pivot tables</li><li>Data visualization</li><li>Intro to Fluids: Boundary layers, flow separation, turbulence, etc.</li><li>CFD</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>Challenge &amp; Solution</h2>
+      <div>
+        <span class="label mono">Challenge</span>
+        <ul>
+          <li>300 GB of raw weather readings from 10 weather stations to be summarized and visualized</li>
+        </ul>
+        <span class="label mono">Solution</span>
+        <ul>
+          <li>Python and Excel workflows to sort data by season, month, and day cycle</li>
+          <li>Wind roses laid over the lake map to compare sites at a glance</li>
+        </ul>
       </div>
     </section>
+
+    <div class="media-row reveal">
+      <div class="gallery">
+        <figure>
+          <div class="frame"><img src="../assets/img/james-lab/day-aug2022.jpg" alt="Wind roses over Lake Arrowhead, August 2022 daytime"></div>
+          <figcaption class="mono">August 2022, day</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="../assets/img/james-lab/night-aug2022.jpg" alt="Wind roses over Lake Arrowhead, August 2022 nighttime"></div>
+          <figcaption class="mono">August 2022, night</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section class="case-section">
+      <h2>Project Details</h2>
+      <ul>
+        <li><strong>Diurnal:</strong> strong, steady up-lake winds on summer days; weak, variable winds at night</li>
+        <li><strong>Seasonal:</strong> summer daytime winds steadier than winter at the same station</li>
+        <li>Co-author: &ldquo;Wind-Driven Water Current Measurement Near an Alpine Lake Drinking Water Intake&rdquo;</li>
+      </ul>
+    </section>
+
+    <div class="media-row reveal">
+      <div class="gallery">
+        <figure>
+          <div class="frame"><img src="../assets/img/james-lab/br01-winter-day.jpg" alt="Monthly wind roses for station BR01, winter daytime"></div>
+          <figcaption class="mono">Station BR01, winter days</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="../assets/img/james-lab/br01-summer-day.jpg" alt="Monthly wind roses for station BR01, summer daytime"></div>
+          <figcaption class="mono">Station BR01, summer days</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section class="case-section">
+      <h2>Results</h2>
+      <div class="results">
+        <div><strong>~400</strong><span class="mono">Wind roses made</span></div>
+        <div><strong>10</strong><span class="mono">Stations analyzed</span></div>
+        <div><strong>SW</strong><span class="mono">Strong southwesterly winds on summer days</span></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Slide Deck</h2>
+      <div>
+        <iframe class="pdf-embed slides" src="../assets/docs/james-lab/lake-arrowhead-wind-modeling.pdf#view=FitH" title="Lake Arrowhead wind field modeling slide deck" loading="lazy"></iframe>
+        <a class="pdf-link mono" href="../assets/docs/james-lab/lake-arrowhead-wind-modeling.pdf" target="_blank">Open slide deck (PDF) &#8599;</a>
+      </div>
+    </section>
+
+    <div class="next-project">
+      <a href="../index.html#work" class="mono">&larr; All work</a>
+    </div>
   </main>
 
   <footer class="site-footer">
