@@ -805,6 +805,48 @@ h1, .section-label h2, .card h3, .folder h3, .next-project h3, .results strong {
 .card .media img, .folder .media img { transition: transform 700ms var(--ease-out); }
 .card:hover .media img, .folder:hover .media img { transform: scale(1.06); }
 
+/* ---------- Beyond engineering: ledger list ---------- */
+.ledger { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.ledger li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 2fr 130px;
+  gap: 8px 32px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule);
+  transition: padding-left 300ms var(--ease-out), background-color 300ms ease;
+}
+.ledger li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: -1px; bottom: -1px;
+  width: 3px;
+  background: var(--brand);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 300ms var(--ease-out);
+}
+.ledger li:hover { padding-left: 18px; background: linear-gradient(90deg, rgba(111, 148, 232, 0.06), transparent 70%); }
+.ledger li:hover::before { transform: scaleY(1); }
+.ledger h3 { margin: 0; font-family: var(--font-head); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.ledger-role .mono { display: block; margin-top: 4px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); }
+.ledger p { margin: 0; color: var(--ink-2); max-width: 62ch; }
+.ledger p a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 3px; }
+.ledger-date { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; text-align: right; }
+@media (max-width: 760px) {
+  .ledger li { grid-template-columns: 1fr; }
+  .ledger-date { order: -1; text-align: left; }
+}
+
+.off-clock { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-top: 32px; }
+.off-clock > .mono { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+.off-clock ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; color: var(--ink-2); }
+.off-clock li + li::before { content: "/"; margin: 0 10px; color: var(--brand); }
+@media (prefers-reduced-motion: reduce) {
+  .ledger li, .ledger li::before { transition: none; }
+}
+
 /* Smoother scroll reveal */
 .reveal { transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2, .7, .2, 1); }
 
