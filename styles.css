@@ -3,6 +3,8 @@
    Minimal: one accent, hairline rules, DIN display, mono labels.
    ========================================================================== */
 
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap");
+
 @font-face {
   font-family: "DIN";
   src: url("assets/fonts/DIN.ttf") format("truetype");
@@ -29,18 +31,17 @@
   --radius: 3px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111317;
-    --surface: #171a1f;
-    --ink: #ecebe7;
-    --ink-2: #a9adb6;
-    --ink-3: #6f747e;
-    --rule: #262a31;
-    --grid: rgba(236, 235, 231, 0.045);
-    --accent: #ff6a3d;
-    --brand: #4a72c9; /* navy is invisible on the dark background, so lighten it */
-  }
+/* The site is always dark, regardless of the visitor's light/dark setting */
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --surface: #141619;
+  --ink: #ecebe7;
+  --ink-2: #a9adb6;
+  --ink-3: #6f747e;
+  --rule: #25282e;
+  --grid: rgba(236, 235, 231, 0.045);
+  --brand: #4a72c9; /* navy is invisible on black, so lighten it */
 }
 
 /* ---------- Base ---------- */
@@ -444,7 +445,7 @@ figcaption { margin-top: 8px; }
 .intro h1, .folder-hero h1, .case-hero h1 { font-weight: 600; letter-spacing: -0.01em; }
 /* Brand mark: the period in "Matthew Cacuci." drawn as a navy square.
    The "." stays in the HTML for screen readers and copy/paste, just hidden visually. */
-.intro h1 span, .logo span {
+.intro h1 > span:not(.word), .logo span {
   display: inline-block;
   width: 0.2em;
   height: 0.2em;
@@ -561,6 +562,255 @@ main:not([data-template]) .media-row:not(:has(img)) { display: none; }
 .pdf-embed.poster { height: 85vh; }
 .pdf-link { margin-top: 10px; display: inline-block; }
 .pdf-link:hover { color: var(--accent); }
+
+/* ==========================================================================
+   Signature layer — "drawing set" identity
+   Navy square mark, blueprint grid, corner marks, numbered sections/figures.
+   ========================================================================== */
+:root {
+  --accent: #6f94e8;                  /* one brand color: blue replaces orange */
+  --brand: #6f94e8;
+  --font-tech: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+  --bp-grid: rgba(111, 148, 232, 0.08); /* blueprint grid lines */
+}
+::selection { background: var(--brand); color: #fff; }
+html, body { overflow-x: clip; }
+
+/* Thin navy strip across the top of every page */
+.site-header { box-shadow: inset 0 3px 0 var(--brand); }
+
+/* Blueprint grid across the top of every page, fading out downward.
+   Anchored to <main> (always centered) so it spans the full viewport width. */
+main { position: relative; isolation: isolate; }
+main::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 560px;
+  transform: translateX(-50%);
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--bp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
+          mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  pointer-events: none;
+}
+
+/* Technical kicker above page titles, e.g. "PENN ELECTRIC RACING · REV 12" */
+.case-hero > p.mono, .crumbs {
+  font-family: var(--font-tech);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.case-hero > p.mono { color: var(--brand); }
+
+/* Portrait: offset navy block echoing the square mark */
+.about-intro > img { box-shadow: 10px 10px 0 var(--brand); }
+
+/* Section labels get the square mark */
+.section-label h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-right: 0.45em;
+  background: var(--brand);
+  vertical-align: 0.12em;
+}
+
+/* Square bullets in brand color */
+.case-section ul, .case-section ul.tags { list-style-type: square; }
+.case-section li::marker { color: var(--brand); }
+
+/* Numbered sections on project pages: 01, 02, ... */
+main { counter-reset: sec fig; }
+.case-section > h2 { counter-increment: sec; }
+.case-section > h2::before {
+  content: counter(sec, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-tech);
+  font-size: 11px;
+  font-weight: normal;
+  letter-spacing: 0.1em;
+  color: var(--brand);
+  margin-bottom: 2px;
+}
+
+/* Numbered figures: FIG. 01, FIG. 02, ... */
+figure:has(figcaption) { counter-increment: fig; }
+figcaption::before {
+  content: "FIG. " counter(fig, decimal-leading-zero);
+  font-family: var(--font-tech);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--brand);
+  margin-right: 10px;
+}
+
+/* Corner marks, like a drawing border: always on covers, on hover for cards/figures */
+.case-cover::after, figure .frame::after, .card .media::after, .folder .media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --c: var(--brand);
+  --l: 16px;
+  --t: 2px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--t) var(--l) no-repeat;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.case-cover::after { opacity: 1; }
+figure:hover .frame::after, .card:hover .media::after, .folder:hover .media::after { opacity: 1; }
+
+/* Card titles: navy underline draws in on hover */
+.card h3, .folder h3 {
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.2s ease;
+}
+.card:hover h3, .folder:hover h3 { text-decoration-color: var(--brand); }
+
+/* Folder cards numbered 01 / 02 / ... on the homepage */
+.project-grid { counter-reset: card; }
+.folder:not(.is-empty) { counter-increment: card; }
+.folder .meta::before {
+  content: counter(card, decimal-leading-zero) " /";
+  font-family: var(--font-tech);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--brand);
+  margin-right: 8px;
+}
+
+/* Spec table as a drawing title block */
+.spec-table {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  margin-top: 28px;
+}
+.spec-table div { padding: 10px 14px; border-left: 1px solid var(--rule); }
+.spec-table div:first-child { border-left: 0; padding-left: 0; }
+.spec-table dt {
+  font-family: var(--font-tech);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Big stats in navy */
+.results strong { color: var(--brand); }
+.results strong.tbd { color: var(--ink-3); }
+
+/* ==========================================================================
+   Bold layer — big grotesk display type, italic serif accents, small motion
+   ========================================================================== */
+:root {
+  --font-head: "Space Grotesk", var(--font-body);
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* Display type */
+h1, .section-label h2, .card h3, .folder h3, .next-project h3, .results strong {
+  font-family: var(--font-head);
+}
+.case-hero h1, .folder-hero h1 {
+  font-size: clamp(2.6rem, 6.5vw, 5.2rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.case-hero .project-title { font-family: var(--font-head); font-weight: 700; letter-spacing: -0.02em; }
+.section-label h2 {
+  font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.section-label { align-items: flex-end; margin-bottom: 40px; }
+.card h3, .folder h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+.results strong { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; }
+
+/* Cards without a subtitle line: space the title off the image */
+.card .media + h3 { margin-top: 14px; }
+
+/* Eyebrow label with a short blue rule */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  font-family: var(--font-tech);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.eyebrow::before { content: ""; width: 36px; height: 1px; background: var(--brand); }
+
+/* ---------- Homepage hero ---------- */
+.hero { padding-block: clamp(56px, 10vw, 120px) clamp(40px, 6vw, 72px); }
+.hero .hero-name {
+  font-size: clamp(3rem, 10.5vw, 8.4rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin: 0 0 clamp(32px, 5vw, 56px);
+  white-space: normal;
+}
+.hero-name .word, .hero-name .ch { color: var(--ink); }
+.hero-name .word { display: inline-block; white-space: nowrap; }
+.hero-name .ch { display: inline-block; will-change: transform; }
+.hero-body { align-items: start; }
+.hero-sub { margin: 0; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--ink); }
+
+/* Pill buttons with lift + arrow nudge */
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: transform 200ms var(--ease-out), background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+.btn-solid { background: var(--ink); color: var(--bg); }
+.btn-ghost { border: 1px solid var(--rule); color: var(--ink); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px var(--brand); }
+.btn-solid:hover { background: var(--brand); color: #fff; }
+.btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+.btn .arrow { display: inline-block; transition: transform 220ms var(--ease-out); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* Cards lift on hover */
+.card, .folder { transition: transform 360ms var(--ease-out); }
+.card:hover, .folder:hover { transform: translateY(-4px); }
+.card .media img, .folder .media img { transition: transform 700ms var(--ease-out); }
+.card:hover .media img, .folder:hover .media img { transform: scale(1.06); }
+
+/* Smoother scroll reveal */
+.reveal { transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2, .7, .2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .card, .folder, .card .media img, .folder .media img { transition: none; }
+}
 
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
