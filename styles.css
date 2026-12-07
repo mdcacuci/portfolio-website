@@ -509,7 +509,9 @@ figcaption { margin-top: 8px; }
 /* Portrait images (schematics, phone photos) shouldn't run a full screen tall */
 .media-row figure .frame img { max-height: 720px; width: auto; max-width: 100%; margin: 0 auto; }
 /* Placeholders have no natural size, so give them a shape */
-.media-row figure .frame .placeholder { aspect-ratio: 4 / 3; }
+.media-row figure .frame:has(> .placeholder) { aspect-ratio: 4 / 3; }
+.media-row figure.wide .frame:has(> .placeholder) { aspect-ratio: 16 / 7; }
+.case-cover:has(> .placeholder) { aspect-ratio: 16 / 9; }
 
 /* Photo + text sections (FRC, PEER): bigger photo column, natural shape */
 .section > .gallery:has(> .case-section) { grid-template-columns: 3fr 2fr; align-items: start; }
